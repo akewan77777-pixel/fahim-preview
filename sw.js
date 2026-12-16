@@ -2,9 +2,9 @@
 // honest: the network is asked first, the cache is only what answers when the
 // phone is offline. The cache name carries the build id, so a deploy leaves a
 // new cache behind and every older one is deleted the moment it activates.
-const BUILD = '3850572b8849';
+const BUILD = '1287edbb13cd';
 const CACHE = 'fahim-shell-' + BUILD;
-const B = '/fahim-preview/';
+const B = '/';
 const SHELL = [B, B + 'manifest.webmanifest', B + 'icon-192.png', B + 'icon-512.png', B + 'apple-touch-icon.png', B + 'favicon.png'];
 
 self.addEventListener('install', (event) => {
@@ -22,7 +22,24 @@ self.addEventListener('activate', (event) => {
       .keys()
       .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
+      // a page already on screen is still running last build's script: tell it
+      // the new worker is in charge, so it can take the new build now
+      .then(() => self.clients.matchAll({ type: 'window', includeUncontrolled: true }))
+      .then((list) =>
+        list.forEach((client) => {
+          try {
+            client.postMessage({ type: 'fahim-reload', build: BUILD });
+          } catch (e) {}
+        })
+      )
   );
+});
+
+self.addEventListener('message', (event) => {
+  const data = event && event.data;
+  if (data === 'skip-waiting' || (data && data.type === 'skip-waiting')) {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('fetch', (event) => {
