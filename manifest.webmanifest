@@ -7,8 +7,8 @@
   "scope": "/fahim-preview/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#211a14",
-  "theme_color": "#211a14",
+  "background_color": "#111113",
+  "theme_color": "#111113",
   "lang": "ar",
   "dir": "rtl",
   "icons": [
