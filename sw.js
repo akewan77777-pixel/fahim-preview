@@ -2,7 +2,7 @@
 // honest: the network is asked first, the cache is only what answers when the
 // phone is offline. The cache name carries the build id, so a deploy leaves a
 // new cache behind and every older one is deleted the moment it activates.
-const BUILD = '92195aa29a84';
+const BUILD = '65ab9dd85d73';
 const CACHE = 'fahim-shell-' + BUILD;
 const B = '/fahim-preview/';
 const SHELL = [B, B + 'manifest.webmanifest', B + 'icon-192.png', B + 'icon-512.png', B + 'apple-touch-icon.png', B + 'favicon.png'];
